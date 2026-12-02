@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- Description for nero_controller_manager (real arm). It only has the NERO: if the full robot
+     were used, that controller_manager would also open Bender's hardware.
+
+     The hardware is a mock that interpolates the trajectories; its state is the command of
+     agx_arm_ctrl. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nero">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:property name="initial_positions" value="${xacro.load_yaml('$(arg initial_positions_file)')['initial_positions']}"/>
+
+    <xacro:include filename="$(find bender_description)/urdf/nero_arm.xacro" />
+
+    <!-- the mount pose doesn't matter here, only the joints are used -->
+    <link name="base_link"/>
+    <xacro:nero_arm parent="base_link" xyz="0 0 0" rpy="0 0 0"/>
+
+    <xacro:macro name="nero_mock_joint" params="name">
+        <joint name="${name}">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">${initial_positions[name]}</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+    </xacro:macro>
+
+    <ros2_control name="NeroMock" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <xacro:nero_mock_joint name="joint1"/>
+        <xacro:nero_mock_joint name="joint2"/>
+        <xacro:nero_mock_joint name="joint3"/>
+        <xacro:nero_mock_joint name="joint4"/>
+        <xacro:nero_mock_joint name="joint5"/>
+        <xacro:nero_mock_joint name="joint6"/>
+        <xacro:nero_mock_joint name="joint7"/>
+        <xacro:nero_mock_joint name="gripper"/>
+    </ros2_control>
+</robot>

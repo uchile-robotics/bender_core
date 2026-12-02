@@ -9,8 +9,8 @@ from moveit_configs_utils import MoveItConfigsBuilder
 def generate_launch_description():
     moveit_config = MoveItConfigsBuilder("bender", package_name="bender_moveit_config").to_moveit_configs()
 
-    # Mismo nodo que generate_moveit_rviz_launch, pero con nivel de log configurable:
-    # en info, el display de marcadores interactivos llena la consola.
+    # Same node as generate_moveit_rviz_launch, but with a configurable log level: with info,
+    # the interactive markers display floods the console.
     rviz_node = Node(
         package="rviz2",
         executable="rviz2",
@@ -24,7 +24,6 @@ def generate_launch_description():
             moveit_config.robot_description_kinematics,
             moveit_config.joint_limits,
         ],
-        # ros2_control corre en el namespace /bender, así que joint_states sale ahí.
         remappings=[("joint_states", "/bender/joint_states")],
     )
 

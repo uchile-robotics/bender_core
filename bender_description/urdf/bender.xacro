@@ -3,6 +3,7 @@
 
   <xacro:include filename="$(find bender_description)/urdf/materials.xacro" />
   <xacro:include filename="$(find bender_description)/urdf/rgbd_camera.xacro"/>
+  <xacro:include filename="$(find bender_description)/urdf/nero_arm.xacro"/>
 
   <xacro:arg name="hardware" default="real"/>
   <xacro:property name="hardware" value="$(arg hardware)"/>
@@ -14,6 +15,8 @@
   <xacro:arg name="use_dynamixel" default="true"/>
   <xacro:arg name="use_shoulders" default="true"/>
   <xacro:arg name="use_dxl_right" default="true"/>
+  <!-- mock only: false when the real NERO publishes the right arm joints -->
+  <xacro:arg name="use_nero" default="true"/>
   <xacro:include filename="$(find bender_description)/urdf/bender_${hardware}.xacro"/>
 
   <xacro:property name="epsilon" value="1e-4"/>
@@ -34,14 +37,14 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="file://$(find bender_description)/meshes/base_link.stl" scale="1 1 1"/>
       </geometry>
       <material name="silver"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+          <mesh filename="file://$(find bender_description)/meshes/base_link.stl" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -151,110 +154,6 @@
     </collision>
   </link>
 
-  <link name="l2r_1">
-    <inertial>
-      <origin xyz="-0.008469138038563282 4.816697872778164e-07 -0.07819087904754218" rpy="0 0 0"/>
-      <mass value="0.14071836856258027"/>
-      <inertia ixx="9.8e-05" iyy="0.000118" izz="8.7e-05" ixy="-0.0" iyz="-0.0" ixz="1.7e-05"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.035737 0.262366 -1.04582" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l2r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.035737 0.262366 -1.04582" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l2r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="l3r_1">
-    <inertial>
-      <origin xyz="-0.004049240589694631 -0.00011662761884700945 -0.1333626785766734" rpy="0 0 0"/>
-      <mass value="0.13433192894969845"/>
-      <inertia ixx="0.000296" iyy="0.000299" izz="4.9e-05" ixy="0.0" iyz="-0.0" ixz="4e-05"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.007987 0.262366 -0.985406" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l3r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="grey"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.007987 0.262366 -0.985406" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l3r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="l4r_1">
-    <inertial>
-      <origin xyz="-0.022033052289359936 0.02775238458496604 -0.070094511314298" rpy="0 0 0"/>
-      <mass value="0.1319735958452518"/>
-      <inertia ixx="6.8e-05" iyy="8e-05" izz="7.4e-05" ixy="-0.0" iyz="0.0" ixz="-2e-06"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.006819 0.290116 -0.815556" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l4r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.006819 0.290116 -0.815556" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l4r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="l5r_1">
-    <inertial>
-      <origin xyz="0.003913819130518236 -6.438555604931784e-05 -0.1904912654580455" rpy="0 0 0"/>
-      <mass value="0.09538513786529154"/>
-      <inertia ixx="0.000748" iyy="0.000753" izz="3e-05" ixy="-0.0" iyz="-0.0" ixz="-5.3e-05"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.006819 0.262364 -0.767806" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l5r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="grey"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.006819 0.262364 -0.767806" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l5r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="l6r_1">
-    <inertial>
-      <origin xyz="1.1454308115020628e-07 0.022250384502269127 -0.015076116417858498" rpy="0 0 0"/>
-      <mass value="0.004187419664904639"/>
-      <inertia ixx="2e-06" iyy="1e-06" izz="2e-06" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.007275 0.284614 -0.504262" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l6r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.007275 0.284614 -0.504262" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l6r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
 
   <link name="l2h_1">
     <inertial>
@@ -262,69 +161,6 @@
       <mass value="3.4435410806483597"/>
       <inertia ixx="0.011996" iyy="0.015757" izz="0.017434" ixy="0.0" iyz="-0.0" ixz="-0.000256"/>
     </inertial>
-  </link>
-
-  <link name="g1r_1">
-    <inertial>
-      <origin xyz="6.478948623842799e-05 3.840721814474257e-07 -0.026736939315767316" rpy="0 0 0"/>
-      <mass value="0.12876405832743776"/>
-      <inertia ixx="8.6e-05" iyy="4.3e-05" izz="7e-05" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.007275 0.262364 -0.480247" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g1r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="grey"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.007275 0.262364 -0.480247" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g1r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="g2ra_1">
-    <inertial>
-      <origin xyz="-0.0220993118378398 0.01442646877260062 -0.05721188075257794" rpy="0 0 0"/>
-      <mass value="0.05474843522698835"/>
-      <inertia ixx="3.9e-05" iyy="3.7e-05" izz="2e-05" ixy="-0.0" iyz="-1e-05" ixz="0.0"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.029225 0.243864 -0.438647" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g2ra_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="blue"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.029225 0.243864 -0.438647" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g2ra_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
-  <link name="g2rb_1">
-    <inertial>
-      <origin xyz="-0.02210045907599773 -0.014425699768063904 -0.05721188075257849" rpy="0 0 0"/>
-      <mass value="0.05474843522698835"/>
-      <inertia ixx="3.9e-05" iyy="3.7e-05" izz="2e-05" ixy="-0.0" iyz="1e-05" ixz="-0.0"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.029225 0.280864 -0.438647" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g2rb_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="blue"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.029225 0.280864 -0.438647" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/g2rb_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
   </link>
 
   <joint name="l6l_to_gripper" type="fixed">
@@ -514,27 +350,6 @@
     </collision>
   </link>
 
-  <link name="l1r_1">
-    <inertial>
-      <origin xyz="-7.750802465356262e-05 -0.023051471870294216 -0.0003746843245819864" rpy="0 0 0"/>
-      <mass value="0.17510122063008318"/>
-      <inertia ixx="0.000118" iyy="9.1e-05" izz="8e-05" ixy="-0.0" iyz="-1e-06" ixz="-0.0"/>
-    </inertial>
-    <visual>
-      <origin xyz="-0.007987 0.227866 -1.06382" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l1r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="grey"/>
-    </visual>
-    <collision>
-      <origin xyz="-0.007987 0.227866 -1.06382" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="file://$(find bender_description)/meshes/l1r_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-    </collision>
-  </link>
-
   <link name="l1l_1">
     <inertial>
       <origin xyz="7.755064862937852e-05 0.023052435365023938 -0.0003746843245824305" rpy="0 0 0"/>
@@ -625,7 +440,7 @@
       </geometry>
     </collision>
   </link>
-  
+
   <joint name="l2l_to_l1l" type="revolute">
     <origin xyz="0.02775 0.0345 -0.018" rpy="0 0 0"/>
     <parent link="l1l_1"/>
@@ -675,46 +490,12 @@
     <limit upper="1.508" lower="-1.209" effort="100.0" velocity="100.0"/>
   </joint>
 
-  <joint name="l2r_to_l1r" type="revolute">
-    <origin xyz="0.02775 -0.0345 -0.018" rpy="0 0 0"/>
-    <parent link="l1r_1"/>
-    <child link="l2r_1"/>
-    <axis xyz="1.0 0.0 0.0"/>
-    <limit upper="0.181" lower="-1.668" effort="100.0" velocity="100.0"/>
-  </joint>
-
-  <joint name="l3r_to_l2r" type="revolute">
-    <origin xyz="-0.02775 0.0 -0.060414" rpy="0 0 0"/>
-    <parent link="l2r_1"/>
-    <child link="l3r_1"/>
-    <axis xyz="0.0 0.0 -1.0"/>
-    <limit upper="1.138" lower="-1.240" effort="100.0" velocity="100.0"/>
-  </joint>
-
-  <joint name="l4r_to_l3r" type="revolute">
-    <origin xyz="-0.001168 -0.02775 -0.16985" rpy="0 0 0"/>
-    <parent link="l3r_1"/>
-    <child link="l4r_1"/>
-    <axis xyz="-0.0 1.0 0.0"/>
-    <!-- Límites del motor (ID 13: pasos 160 a 2940, cero en 1545) -->
-    <limit upper="2.139" lower="-2.124" effort="100.0" velocity="100.0"/>
-  </joint>
-
-  <joint name="l5r_to_l4r" type="revolute">
-    <origin xyz="0.0 0.027752 -0.04775" rpy="0 0 0"/>
-    <parent link="l4r_1"/>
-    <child link="l5r_1"/>
-    <axis xyz="-0.0 0.0 -1.0"/>
-    <limit upper="1.314" lower="-1.150" effort="100.0" velocity="100.0"/>
-  </joint>
-
-  <joint name="l6r_to_l5r" type="revolute">
-    <origin xyz="0.000456 -0.02225 -0.263544" rpy="0 0 0"/>
-    <parent link="l5r_1"/>
-    <child link="l6r_1"/>
-    <axis xyz="-0.0 1.0 0.0"/>
-    <limit upper="1.867" lower="-1.948" effort="100.0" velocity="100.0"/>
-  </joint>
+  <!-- Right arm: AgileX NERO -->
+  <!-- Base z axis (joint1) points to the right of the robot (-y); the second rpy angle turns
+       the base around that axis -->
+  <xacro:nero_arm parent="base_link"
+      xyz="0.007987 -0.104143 1.06382"
+      rpy="${pi/2} ${-pi/2} 0"/>
 
   <!-- head pitch joint -->
   <joint name="l2h_to_l1h" type="revolute">
@@ -734,37 +515,6 @@
   </joint>
 
 
-  <joint name="g1r_to_l6r" type="fixed">
-    <origin xyz="0.0 0.02225 -0.024015" rpy="0 0 0"/>
-    <parent link="l6r_1"/>
-    <child link="g1r_1"/>
-  </joint>
-
-  <joint name="g2ra_to_g1r" type="revolute">
-      <origin xyz="0.02195 0.0185 -0.0416" rpy="0 0 0"/>
-      <parent link="g1r_1"/>
-      <child link="g2ra_1"/>
-      <axis xyz="1.0 -0.0 -0.0"/>
-      <limit upper="${1.570796 + epsilon}" lower="${-epsilon}" effort="100.0" velocity="100.0"/>
-    </joint>
-
-    <joint name="g2rb_to_g1r" type="revolute">
-      <origin xyz="0.02195 -0.0185 -0.0416" rpy="0 0 0"/>
-      <parent link="g1r_1"/>
-      <child link="g2rb_1"/>
-      <axis xyz="1.0 -0.0 -0.0"/>
-      <limit upper="${epsilon}" lower="${-1.570796 - epsilon}" effort="100.0" velocity="100.0"/>
-      <!-- Agregamos la etiqueta mimic aquí -->
-      <mimic joint="g2ra_to_g1r" multiplier="-1.0" offset="0.0"/>
-    </joint>
-
-    <link name="TCP"/>
-
-    <joint name="g1r_to_TCP" type="fixed">
-      <origin xyz="0.0 0.0 -0.12" rpy="3.14159 0 1.5707963"/>
-      <parent link="g1r_1"/>
-      <child link="TCP"/>
-    </joint>
   <joint name="laser_to_base_link" type="fixed">
     <origin xyz="0.188322 -0.007366 0.25882" rpy="0 0 0"/>
     <parent link="base_link"/>
@@ -800,14 +550,6 @@
     <child link="wrl_1"/>
     <axis xyz="0 1 0"/>
 
-  </joint>
-
-  <joint name="l1r_to_base_link" type="revolute">
-    <origin xyz="0.007987 -0.227866 1.06382" rpy="0 0 0"/>
-    <parent link="base_link"/>
-    <child link="l1r_1"/>
-    <axis xyz="0.0 -1.0 0.0"/>
-    <limit upper="${2.356194 + epsilon}" lower="${-1.570796 - epsilon}" effort="100.0" velocity="100.0"/>
   </joint>
 
   <joint name="l1l_to_base_link" type="revolute">

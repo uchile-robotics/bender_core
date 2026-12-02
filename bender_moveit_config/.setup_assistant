@@ -5,9 +5,9 @@ moveit_setup_assistant_config:
   srdf:
     relative_path: config/bender.srdf
   package_settings:
-    author_name: Luis Cuevas
-    author_email: luis.cuevas@ug.uchile.cl
-    generated_timestamp: 1788541222
+    author_name: Don Claudio (pero hijo...)
+    author_email: luis.cuevas@amtc.uchile.cl
+    generated_timestamp: 1796160147
   control_xacro:
     command:
       - position

@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- AgileX NERO (7 DoF) with the AGX gripper, as a macro that can be mounted on Bender.
+       Copied from agx_arm_description (nero_with_gripper_description.xacro), which can't be
+       included directly: it declares its own `world` and `base_link`. Meshes still come from
+       agx_arm_description.
+
+       Links are prefixed (nero_*). Joints are NOT: joint1..joint7 and gripper are the names
+       published by agx_arm_ctrl in feedback/joint_states. -->
+
+  <xacro:property name="nero_meshes" value="file://$(find agx_arm_description)/agx_arm_urdf/nero/meshes"/>
+  <xacro:property name="agx_gripper_meshes" value="file://$(find agx_arm_description)/agx_arm_urdf/agx_gripper/meshes"/>
+
+  <!-- link with its visual (dae) and collision (stl) meshes -->
+  <xacro:macro name="nero_link" params="name mesh meshes mass com ixx ixy:=0 ixz:=0 iyy iyz:=0 izz mesh_xyz:='0 0 0' mesh_rpy:='0 0 0'">
+    <link name="nero_${name}">
+      <inertial>
+        <origin xyz="${com}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+      </inertial>
+      <visual>
+        <origin xyz="${mesh_xyz}" rpy="${mesh_rpy}"/>
+        <geometry>
+          <mesh filename="${meshes}/dae/${mesh}.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="${mesh_xyz}" rpy="${mesh_rpy}"/>
+        <geometry>
+          <mesh filename="${meshes}/${mesh}.stl"/>
+        </geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="nero_joint" params="name parent child xyz rpy lower upper">
+    <joint name="${name}" type="revolute">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="nero_${parent}"/>
+      <child link="nero_${child}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${lower}" upper="${upper}" effort="100" velocity="5"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- parent: link where the arm is bolted. xyz/rpy: pose of the arm base in it (the base z
+       axis is joint1's axis and points away from the mounting face) -->
+  <xacro:macro name="nero_arm" params="parent xyz rpy">
+
+    <joint name="nero_mount_joint" type="fixed">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="${parent}"/>
+      <child link="nero_base_link"/>
+    </joint>
+
+    <xacro:nero_link name="base_link" mesh="base_link" meshes="${nero_meshes}"
+      mass="1.06458435" com="-0.00319465997 -0.00005467608 0.04321758463"
+      ixx="0.00102659855152" ixy="0.00000186219753" ixz="-0.00000295298037"
+      iyy="0.00114399299508" iyz="-0.00000078763492" izz="0.00090872933022"/>
+    <xacro:nero_link name="link1" mesh="link1" meshes="${nero_meshes}"
+      mass="0.76710504" com="-0.00076810578 -0.00005718031 -0.00686372765"
+      ixx="0.00066689512233" ixy="0.00000273938306" ixz="0.00001463284987"
+      iyy="0.00054501235592" iyz="0.00000183168344" izz="0.00051509465737"/>
+    <xacro:nero_link name="link2" mesh="link2" meshes="${nero_meshes}"
+      mass="0.69381908" com="0.00079686657 -0.07890325930 0.00111849422"
+      ixx="0.00201093857656" ixy="-0.00002399426785" ixz="-0.00000072824714"
+      iyy="0.00063544232555" iyz="0.00005831284343" izz="0.00181943989593"/>
+    <xacro:nero_link name="link3" mesh="link3" meshes="${nero_meshes}"
+      mass="0.67246544" com="0.00014513363 -0.00121378766 -0.04861136795"
+      ixx="0.00343229961910" ixy="-0.00000026976739" ixz="0.00000305078107"
+      iyy="0.00338662526897" iyz="-0.00003550220027" izz="0.00028853579710"/>
+    <xacro:nero_link name="link4" mesh="link4" meshes="${nero_meshes}"
+      mass="0.48451414" com="-0.00031334623 -0.05675192422 0.00076056133"
+      ixx="0.00050386693505" ixy="-0.00000529675237" ixz="0.00000006134740"
+      iyy="0.00023502068202" iyz="0.00001815932566" izz="0.00040149523118"/>
+    <xacro:nero_link name="link5" mesh="link5" meshes="${nero_meshes}"
+      mass="0.58368405" com="0.00265591357 0.00201195753 -0.11620855434"
+      ixx="0.00089537686723" ixy="0.00000648218232" ixz="-0.00001463346849"
+      iyy="0.00085866122972" iyz="-0.00004035185637" izz="0.00021774946532"/>
+    <xacro:nero_link name="link6" mesh="link6" meshes="${nero_meshes}"
+      mass="0.3140406" com="0.00009501505 0.00107831174 -0.00019110990"
+      ixx="0.00006027211661" ixy="-0.00000024650903" ixz="0.00000015701294"
+      iyy="0.00004699514792" iyz="0.00000004170875" izz="0.00005756771792"/>
+    <xacro:nero_link name="link7" mesh="link7" meshes="${nero_meshes}"
+      mass="0.001" com="-0.00014 -0.0001 -0.00275"
+      ixx="1.1e-07" iyy="1.1e-07" izz="2.0e-07"/>
+
+    <xacro:nero_joint name="joint1" parent="base_link" child="link1"
+      xyz="0 0 0.138" rpy="0 0 0" lower="-2.70526" upper="2.70526"/>
+    <xacro:nero_joint name="joint2" parent="link1" child="link2"
+      xyz="0 0 0" rpy="1.5707963 3.1415926 0" lower="-1.74" upper="1.74"/>
+    <xacro:nero_joint name="joint3" parent="link2" child="link3"
+      xyz="0 -0.31 0" rpy="-1.5707963 0 3.1415926926" lower="-2.75" upper="2.75"/>
+    <xacro:nero_joint name="joint4" parent="link3" child="link4"
+      xyz="0 0 0" rpy="-1.5707963 0 3.1415926926" lower="-1.01" upper="2.14"/>
+    <xacro:nero_joint name="joint5" parent="link4" child="link5"
+      xyz="0 -0.27001 0" rpy="1.5707963 -1.5707963 0" lower="-2.75" upper="2.75"/>
+    <xacro:nero_joint name="joint6" parent="link5" child="link6"
+      xyz="0 0 0" rpy="1.5707963 -1.5707963 0" lower="-0.7330383" upper="0.8726646"/>
+    <xacro:nero_joint name="joint7" parent="link6" child="link7"
+      xyz="0 -0.0235 0" rpy="1.5707963 0 0" lower="-1.5707963" upper="1.5707963"/>
+
+    <!-- flange -->
+    <xacro:nero_link name="flange_link" mesh="flange" meshes="${nero_meshes}"
+      mass="0.04771096" com="0.000253201 -0.000322696 -0.010082901"
+      ixx="36.14107e-06" iyy="17.824164e-06" izz="26.95944e-06"/>
+    <joint name="nero_flange_joint" type="fixed">
+      <origin xyz="0.031 0 -0.0235" rpy="-1.5708 0 -1.5708"/>
+      <parent link="nero_link7"/>
+      <child link="nero_flange_link"/>
+    </joint>
+
+    <!-- gripper: `gripper` is the opening (0 to 0.1 m), each finger moves half of it -->
+    <xacro:nero_link name="gripper_base" mesh="gripper_base" meshes="${agx_gripper_meshes}"
+      mass="0.45" com="-0.000183807162235591 8.05033155577911e-05 0.0321436689908876"
+      ixx="0.000466587336445" iyy="0.000208793681739" izz="0.000443633623295"
+      mesh_xyz="0 0 0.000003" mesh_rpy="0 0 3.141592653589793"/>
+    <joint name="nero_gripper_base_joint" type="fixed">
+      <origin xyz="0 0 0.006" rpy="0 0 0"/>
+      <parent link="nero_flange_link"/>
+      <child link="nero_gripper_base"/>
+    </joint>
+
+    <!-- no geometry, it only carries the opening joint. Gazebo drops massless moving links -->
+    <link name="nero_gripper_link">
+      <inertial>
+        <mass value="0.001"/>
+        <inertia ixx="1e-07" ixy="0" ixz="0" iyy="1e-07" iyz="0" izz="1e-07"/>
+      </inertial>
+    </link>
+    <joint name="gripper" type="prismatic">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="nero_gripper_base"/>
+      <child link="nero_gripper_link"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="0.1" effort="10" velocity="3"/>
+    </joint>
+
+    <xacro:nero_link name="gripper_link1" mesh="gripper_link1" meshes="${agx_gripper_meshes}"
+      mass="0.025" com="0.00065123185041968 -0.0491929869131989 0.00972258769184025"
+      ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08"
+      iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+    <joint name="gripper_joint1" type="prismatic">
+      <origin xyz="0 0 0.138" rpy="1.5707963 0 3.1415926"/>
+      <parent link="nero_gripper_base"/>
+      <child link="nero_gripper_link1"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="0.05" effort="10" velocity="3"/>
+      <mimic joint="gripper" multiplier="0.5" offset="0.0"/>
+    </joint>
+
+    <xacro:nero_link name="gripper_link2" mesh="gripper_link2" meshes="${agx_gripper_meshes}"
+      mass="0.025" com="0.00065123185041968 -0.0491929869131989 0.00972258769184025"
+      ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08"
+      iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+    <joint name="gripper_joint2" type="prismatic">
+      <origin xyz="0 0 0.138" rpy="1.5707963 0 0"/>
+      <parent link="nero_gripper_base"/>
+      <child link="nero_gripper_link2"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="-0.05" upper="0" effort="10" velocity="3"/>
+      <mimic joint="gripper" multiplier="-0.5" offset="0.0"/>
+    </joint>
+
+    <!-- fingertips. Same convention as the previous arm: z = approach, x = opening direction -->
+    <link name="TCP"/>
+    <joint name="nero_tcp_joint" type="fixed">
+      <origin xyz="0 0 0.138" rpy="0 0 1.5707963"/>
+      <parent link="nero_gripper_base"/>
+      <child link="TCP"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

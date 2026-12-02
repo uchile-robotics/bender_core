@@ -47,13 +47,14 @@
     <xacro:sim_position_joint name="l5l_to_l4l"/>
     <xacro:sim_position_joint name="l6l_to_l5l"/>
 
-    <!-- right arms -->
-    <xacro:sim_shoulder_joint name="l1r_to_base_link"/>
-    <xacro:sim_position_joint name="l2r_to_l1r"/>
-    <xacro:sim_position_joint name="l3r_to_l2r"/>
-    <xacro:sim_position_joint name="l4r_to_l3r"/>
-    <xacro:sim_position_joint name="l5r_to_l4r"/>
-    <xacro:sim_position_joint name="l6r_to_l5r"/>
+    <!-- right arm (NERO) -->
+    <xacro:sim_position_joint name="joint1"/>
+    <xacro:sim_position_joint name="joint2"/>
+    <xacro:sim_position_joint name="joint3"/>
+    <xacro:sim_position_joint name="joint4"/>
+    <xacro:sim_position_joint name="joint5"/>
+    <xacro:sim_position_joint name="joint6"/>
+    <xacro:sim_position_joint name="joint7"/>
 
     <!-- Head -->
     <xacro:sim_position_joint name="l1h_to_base_link"/>
@@ -62,8 +63,9 @@
 
     <!-- Grippers -->
     <xacro:sim_position_joint name="gripper_base_to_movil"/>
-    <xacro:sim_position_joint name="g2ra_to_g1r"/>
-    <xacro:sim_mimic_joint name="g2rb_to_g1r"/>
+    <xacro:sim_position_joint name="gripper"/>
+    <xacro:sim_mimic_joint name="gripper_joint1"/>
+    <xacro:sim_mimic_joint name="gripper_joint2"/>
 
     <xacro:sim_wheel_joint name="wrl_to_base_link"/>
     <xacro:sim_wheel_joint name="wrr_to_base_link"/>

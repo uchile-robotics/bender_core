@@ -1,0 +1,38 @@
+# Controllers of the real NERO (nero.launch.py). Same names as in ros2_controllers.yaml, so
+# moveit_controllers.yaml works for both.
+/**/nero_controller_manager:
+  ros__parameters:
+    update_rate: 200  # Hz
+
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    right_gripper_controller:
+      type: position_controllers/GripperActionController
+
+    nero_command_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+/**/right_arm_controller:
+  ros__parameters:
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
+      - joint7
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_nonzero_velocity_at_trajectory_end: false
+
+/**/right_gripper_controller:
+  ros__parameters:
+    joint: gripper
+
+# Commands, not measurements: local topics keep them out of /bender/joint_states.
+# nero.launch.py remaps them to /control/joint_states
+/**/nero_command_broadcaster:
+  ros__parameters:
+    use_local_topics: true

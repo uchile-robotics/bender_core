@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="bender">
-    <!-- Se declara antes del include para que este default le gane al de bender.xacro (real). -->
+    <!-- Declared before the include so this default wins over the one in bender.xacro (real).
+         The mock ros2_control joints are in bender_description/urdf/bender_mock.xacro -->
     <xacro:arg name="hardware" default="mock" />
 
     <xacro:include filename="$(find bender_description)/urdf/bender.xacro" />
