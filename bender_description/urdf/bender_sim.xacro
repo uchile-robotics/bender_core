@@ -40,7 +40,6 @@
     </hardware>
 
     <!-- left arms -->
-    <xacro:sim_shoulder_joint name="l1l_to_base_link"/>
     <xacro:sim_position_joint name="l2l_to_l1l"/>
     <xacro:sim_position_joint name="l3l_to_l2l"/>
     <xacro:sim_position_joint name="l4l_to_l3l"/>

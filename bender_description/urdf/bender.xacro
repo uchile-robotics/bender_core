@@ -552,12 +552,10 @@
 
   </joint>
 
-  <joint name="l1l_to_base_link" type="revolute">
+  <joint name="l1l_to_base_link" type="fixed">
     <origin xyz="0.007987 0.213134 1.06382" rpy="0 0 0"/>
     <parent link="base_link"/>
     <child link="l1l_1"/>
-    <axis xyz="0.0 -1.0 0.0"/>
-    <limit upper="${2.356194 + epsilon}" lower="${-1.570796 - epsilon}" effort="100.0" velocity="100.0"/>
   </joint>
 
   <joint name="l1h_to_base_link" type="revolute">

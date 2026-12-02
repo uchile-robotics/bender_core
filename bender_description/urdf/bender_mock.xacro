@@ -40,7 +40,6 @@
 
     <xacro:if value="$(arg use_arms)">
     <!-- Brazo izquierdo -->
-    <xacro:mock_position_joint name="l1l_to_base_link"/>
     <xacro:mock_position_joint name="l2l_to_l1l"/>
     <xacro:mock_position_joint name="l3l_to_l2l"/>
     <xacro:mock_position_joint name="l4l_to_l3l"/>
