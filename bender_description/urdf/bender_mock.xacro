@@ -39,13 +39,6 @@
     </hardware>
 
     <xacro:if value="$(arg use_arms)">
-    <!-- Brazo izquierdo -->
-    <xacro:mock_position_joint name="l2l_to_l1l"/>
-    <xacro:mock_position_joint name="l3l_to_l2l"/>
-    <xacro:mock_position_joint name="l4l_to_l3l"/>
-    <xacro:mock_position_joint name="l5l_to_l4l"/>
-    <xacro:mock_position_joint name="l6l_to_l5l"/>
-
     <!-- Brazo derecho (NERO) y su gripper -->
     <xacro:if value="$(arg use_nero)">
     <xacro:mock_position_joint name="joint1"/>
@@ -64,9 +57,6 @@
     <xacro:mock_position_joint name="l1h_to_base_link"/>
     <xacro:mock_position_joint name="l2h_to_l1h"/>
     <xacro:mock_position_joint name="l3h_to_l2h"/>
-
-    <!-- Gripper izquierdo -->
-    <xacro:mock_position_joint name="gripper_base_to_movil"/>
     </xacro:if>
 
     <xacro:if value="$(arg use_base)">
