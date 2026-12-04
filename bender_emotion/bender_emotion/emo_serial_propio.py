@@ -22,6 +22,9 @@ class EmotionSender(Node):
         self.baudrate = self.get_parameter('baudrate').value
         self.estop_topic = self.get_parameter('estop_topic').value
         self.estop_active = False
+        self.get_logger().info(
+            f'Parada de emergencia escuchando en {self.estop_topic}'
+        )
 
         try:
             self.ser = serial.Serial(
