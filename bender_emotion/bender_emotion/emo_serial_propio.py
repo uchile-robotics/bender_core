@@ -17,7 +17,7 @@ class EmotionSender(Node):
         # Permite elegir el puerto del Nano y el tópico Bool del e-stop al lanzar el nodo.
         self.declare_parameter('serial_port', '/dev/head_ino')
         self.declare_parameter('baudrate', 115200)
-        self.declare_parameter('estop_topic', '/estop_broadcaster/pressed')
+        self.declare_parameter('estop_topic', '/bender/estop_broadcaster/pressed')
         self.serial_port = self.get_parameter('serial_port').value
         self.baudrate = self.get_parameter('baudrate').value
         self.estop_topic = self.get_parameter('estop_topic').value
