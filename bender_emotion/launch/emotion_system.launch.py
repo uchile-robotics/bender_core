@@ -23,7 +23,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'estop_topic',
-            default_value='/estop_broadcaster/pressed',
+            default_value='/bender/estop_broadcaster/pressed',
             description='Tópico std_msgs/Bool de la parada de emergencia'
         ),
 
